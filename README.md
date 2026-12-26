@@ -1,5 +1,7 @@
 # Synchronous zero forcing
 
+[**中文说明与复算指南**](README.zh-CN.md) · English
+
 How many edges beyond a spanning tree are necessary to reproduce a prescribed coloring history? When several sources can force one target in the same round, recording every source changes the answer.
 
 This computational archive accompanies the research manuscript *Minimum Cycle Rank for Prescribed Source Counts in Synchronous Zero Forcing and a Sharp Logarithmic Bound at the Fastest Deadline*. It contains the construction algorithms, verification programs and reference outputs. The finite checks test the formulas on explicit inputs. The proofs are outside this archive.
@@ -79,6 +81,8 @@ The [budget test](code/mixed_fastest_rank.py) searches for a profile attaining t
 When both source counts each occur on at least a fraction $\eta$ of the targets, the manuscript gives a worst-case minimum rank of order $\Theta_d(\log(1/\eta))$ as $\eta$ tends to zero. The [example families](results/mixed_shallow_subtrees_2026-11-22.json) include cases where one count occurs just once.
 
 ## 中文简介
+
+[阅读完整中文说明](README.zh-CN.md)，包括四顶点图解、最小圈秩的计算、如何构图，以及怎样解读复算结果。
 
 这个仓库保存同步零迫研究的复算代码与参考输出。每一轮同时更新颜色，并记录每个新蓝点有几个合法施力源。上面的四顶点例子说明，即使每个点变蓝的时刻完全相同，施力源数量的变化也可能迫使图中出现一个环。
 
