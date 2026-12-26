@@ -61,20 +61,19 @@ For a connected simple graph the cycle rank is $|E|-|V|+1$. Start with $k\ge1$ b
 
 The feasibility test is $a_j\le c_{j-1}$ in every round. For a feasible profile with $t$ rounds, put $q=c_t$ and $W=\sum_{j=1}^t\max(0,a_j-b_{j-1})$. The minimum rank tested by the code is
 
-$$
-h_*=\max\left(\{0,W+1-q\}\cup
-  \{c_\ell-b_\ell+1-q\mid 1\le\ell<t\}\right).
-$$
+```math
+h_{\ast} = \max\Bigl(\lbrace 0,\ W+1-q \rbrace \cup \lbrace c_{\ell}-b_{\ell}+1-q \mid 1 \leq \ell \leq t-1 \rbrace\Bigr).
+```
 
 Thus only the width and the sum of each row enter the rank formula. The [constructor](code/minimum_rank_realization.py) still realizes the individual entries. It assigns sources, uses matching to place edges that prevent premature forces and connects remaining components through seeds.
 
 ## Fastest deadline
 
-Fix $d\ge2$, $1\le r<w$ and $k=1+(d-1)w+r$. With $k$ seeds and $w$ targets, the largest possible product of source counts is $d^{w-r}(d+1)^r$. The earliest round at which a process attaining this product can finish is the first $i$ with $s_i\ge w$, where
+Fix $d\ge2$, $1\le r\le w-1$ and $k=1+(d-1)w+r$. With $k$ seeds and $w$ targets, the largest possible product of source counts is $d^{w-r}(d+1)^r$. The earliest round at which a process attaining this product can finish is the first $i$ with $s_i\ge w$, where
 
-$$
+```math
 s_0=0,\qquad s_{i+1}=1+d s_i+\min(r,s_i).
-$$
+```
 
 The [budget test](code/mixed_fastest_rank.py) searches for a profile attaining that product at that deadline within a given cycle rank. For example, $(d,w,r)=(3,67,5)$ needs rank 2 at round 4. With $(4,128,6)$ the answer rises to 3 at round 4.
 
