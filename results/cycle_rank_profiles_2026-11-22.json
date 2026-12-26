@@ -1,0 +1,68 @@
+[
+  {
+    "n": 1,
+    "connected_graphs": 1,
+    "initial_sets_checked": 1,
+    "profiles": 1,
+    "exactly_unicyclic_profiles": 0,
+    "minimum_rank_histogram": {
+      "0": 1
+    }
+  },
+  {
+    "n": 2,
+    "connected_graphs": 1,
+    "initial_sets_checked": 3,
+    "profiles": 2,
+    "exactly_unicyclic_profiles": 0,
+    "minimum_rank_histogram": {
+      "0": 2
+    }
+  },
+  {
+    "n": 3,
+    "connected_graphs": 4,
+    "initial_sets_checked": 28,
+    "profiles": 4,
+    "exactly_unicyclic_profiles": 2,
+    "minimum_rank_histogram": {
+      "0": 4
+    }
+  },
+  {
+    "n": 4,
+    "connected_graphs": 38,
+    "initial_sets_checked": 570,
+    "profiles": 9,
+    "exactly_unicyclic_profiles": 8,
+    "minimum_rank_histogram": {
+      "0": 8,
+      "1": 1
+    }
+  },
+  {
+    "n": 5,
+    "connected_graphs": 728,
+    "initial_sets_checked": 22568,
+    "profiles": 21,
+    "exactly_unicyclic_profiles": 19,
+    "minimum_rank_histogram": {
+      "0": 16,
+      "1": 4,
+      "2": 1
+    }
+  },
+  {
+    "n": 6,
+    "connected_graphs": 26704,
+    "initial_sets_checked": 1682352,
+    "profiles": 52,
+    "exactly_unicyclic_profiles": 45,
+    "minimum_rank_histogram": {
+      "0": 32,
+      "1": 14,
+      "2": 5,
+      "3": 1
+    }
+  }
+]

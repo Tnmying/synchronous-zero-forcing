@@ -1,0 +1,170 @@
+{
+  "targeted_assertions": 6,
+  "suites": {
+    "cycle_rank_profiles": [
+      {
+        "n": 1,
+        "connected_graphs": 1,
+        "initial_sets_checked": 1,
+        "profiles": 1,
+        "exactly_unicyclic_profiles": 0,
+        "minimum_rank_histogram": {
+          "0": 1
+        }
+      },
+      {
+        "n": 2,
+        "connected_graphs": 1,
+        "initial_sets_checked": 3,
+        "profiles": 2,
+        "exactly_unicyclic_profiles": 0,
+        "minimum_rank_histogram": {
+          "0": 2
+        }
+      },
+      {
+        "n": 3,
+        "connected_graphs": 4,
+        "initial_sets_checked": 28,
+        "profiles": 4,
+        "exactly_unicyclic_profiles": 2,
+        "minimum_rank_histogram": {
+          "0": 4
+        }
+      },
+      {
+        "n": 4,
+        "connected_graphs": 38,
+        "initial_sets_checked": 570,
+        "profiles": 9,
+        "exactly_unicyclic_profiles": 8,
+        "minimum_rank_histogram": {
+          "0": 8,
+          "1": 1
+        }
+      },
+      {
+        "n": 5,
+        "connected_graphs": 728,
+        "initial_sets_checked": 22568,
+        "profiles": 21,
+        "exactly_unicyclic_profiles": 19,
+        "minimum_rank_histogram": {
+          "0": 16,
+          "1": 4,
+          "2": 1
+        }
+      },
+      {
+        "n": 6,
+        "connected_graphs": 26704,
+        "initial_sets_checked": 1682352,
+        "profiles": 52,
+        "exactly_unicyclic_profiles": 45,
+        "minimum_rank_histogram": {
+          "0": 32,
+          "1": 14,
+          "2": 5,
+          "3": 1
+        }
+      }
+    ],
+    "minimum_rank_realization": {
+      "exhaustive_profiles_through_order_12": 25876,
+      "random_seed": 20261122,
+      "random_profiles": 1000,
+      "random_max_order": 1634,
+      "random_max_rank": 476
+    },
+    "mixed_ceiling": {
+      "interval_comparisons": 15680,
+      "compact_witnesses": 3468,
+      "unrestricted_extremum_checks": 224,
+      "sharp_family_parameters": 30,
+      "unicyclic_graph_replays": 14,
+      "examples": [
+        {
+          "d": 2,
+          "m": 2,
+          "k": 35,
+          "w": 30,
+          "graph_rounds": 4,
+          "tree_levels": null
+        },
+        {
+          "d": 2,
+          "m": 5,
+          "k": 971,
+          "w": 849,
+          "graph_rounds": 7,
+          "tree_levels": [
+            1,
+            3,
+            9,
+            26,
+            54,
+            108,
+            216,
+            432,
+            971
+          ]
+        }
+      ],
+      "large_leaf_digits": 58
+    },
+    "mixed_fastest_rank": {
+      "independent_minimum_rank_and_graph_grid": 950,
+      "family_graph_replays": 51,
+      "family_threshold_searches": 60,
+      "fringe_bound_checks": 469,
+      "examples": [
+        {
+          "d": 3,
+          "k": 140,
+          "w": 67,
+          "r": 5,
+          "t": 4,
+          "rank": 2
+        },
+        {
+          "d": 4,
+          "k": 391,
+          "w": 128,
+          "r": 6,
+          "t": 4,
+          "rank": 3
+        }
+      ]
+    },
+    "mixed_shallow_subtrees": {
+      "explicit_source_trees": 3990,
+      "simulated_graphs": 468,
+      "independent_optimum_checks": 468,
+      "signed_weight_family_checks": 183,
+      "examples": [
+        {
+          "d": 2,
+          "w": 5592403,
+          "r": 1,
+          "k": 5592405,
+          "rounds": 22,
+          "shallow": 699051,
+          "waiting": 11,
+          "profile_rank": 10,
+          "lower_bound": 5
+        },
+        {
+          "d": 2,
+          "w": 17651846030,
+          "r": 17651846029,
+          "k": 35303692060,
+          "rounds": 23,
+          "shallow": 29419743383,
+          "waiting": 29,
+          "profile_rank": 12,
+          "lower_bound": 5
+        }
+      ]
+    }
+  }
+}

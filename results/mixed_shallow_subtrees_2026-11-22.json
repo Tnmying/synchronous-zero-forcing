@@ -1,0 +1,30 @@
+{
+  "explicit_source_trees": 3990,
+  "simulated_graphs": 468,
+  "independent_optimum_checks": 468,
+  "signed_weight_family_checks": 183,
+  "examples": [
+    {
+      "d": 2,
+      "w": 5592403,
+      "r": 1,
+      "k": 5592405,
+      "rounds": 22,
+      "shallow": 699051,
+      "waiting": 11,
+      "profile_rank": 10,
+      "lower_bound": 5
+    },
+    {
+      "d": 2,
+      "w": 17651846030,
+      "r": 17651846029,
+      "k": 35303692060,
+      "rounds": 23,
+      "shallow": 29419743383,
+      "waiting": 29,
+      "profile_rank": 12,
+      "lower_bound": 5
+    }
+  ]
+}

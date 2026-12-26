@@ -1,0 +1,24 @@
+{
+  "independent_minimum_rank_and_graph_grid": 950,
+  "family_graph_replays": 51,
+  "family_threshold_searches": 60,
+  "fringe_bound_checks": 469,
+  "examples": [
+    {
+      "d": 3,
+      "k": 140,
+      "w": 67,
+      "r": 5,
+      "t": 4,
+      "rank": 2
+    },
+    {
+      "d": 4,
+      "k": 391,
+      "w": 128,
+      "r": 6,
+      "t": 4,
+      "rank": 3
+    }
+  ]
+}
