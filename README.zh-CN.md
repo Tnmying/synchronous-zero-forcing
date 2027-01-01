@@ -1,29 +1,44 @@
 # COCS 科研档案
 
-[English](README.md) · [计算结果归档](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [同步零迫复算](reproduce.py)
+[English](README.md) · [计算结果归档](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [零迫复算程序](code/) · [参考输出](results/)
 
-同步零迫的复算程序和参考输出保留在仓库内。其余计算数据集中放在 [Release](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102)，共 **6,948 个文件、79 个分卷**。其中有探索记录、未发表结果和中途停止的计算。校验值用来确认文件内容，数学结论还需查看对应的证明和复核记录。
+收缩树上的一条边，独立集计数的峰位能移动多远？给定每一轮的染色记录，一棵树需要补多少条边才能实现它？这里保存了这些问题的计算结果，以及谱独立性和组合优化等方向的实验记录。
 
-| 研究内容 | 恢复时使用的组名 | 文件数 |
-| --- | --- | ---: |
-| 树边收缩、度数限制与独立集计数 | `phase`、`tree`、`shift` | 6,309 |
-| 森林峰位与早期探索 | `peak`、`explore` | 459 |
-| 调度与车辆路径实验 | `early` | 125 |
-| 同步零迫 | `zero` | 29 |
-| 谱独立性及相关计算检验 | `spectral` | 26 |
+**[2027 年 1 月 2 日存档](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102)** &nbsp; 6,948 个文件 · 79 个分卷 · 压缩后 4.08 GiB
 
-### 按需取回计算结果
+| 研究问题 | 可以取回的内容 | 组名 | 文件数 |
+| --- | --- | --- | ---: |
+| 收缩一条树边会怎样改变独立集计数？ | 枚举表、度数限制下的计算和独立复核记录 | `phase` · `tree` · `shift` | 6,309 |
+| 森林的第一个峰最早出现在哪里？ | 搜索中间状态、候选构造和数值界 | `peak` · `explore` | 459 |
+| 不同调度与车辆路径方法表现如何？ | 求解记录、验证调用和逐轮迭代数据 | `early` | 125 |
+| 哪些图能实现给定的同步染色过程？ | 施力源分布、极值样例和小图验证 | `zero` | 29 |
+| 从随机过程的观测记录能推断出什么？ | 谱独立性、动力学和选民模型的检验日志 | `spectral` | 26 |
 
-把 [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) 和 [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) 放在同一目录，用 Python 3.14 或更高版本运行。第一条命令只列出文件，第二条只下载恢复指定表所需的分卷。程序自动校验分卷和原文件，遇到内容不同的同名文件会停止。
+存档包含探索记录、未完成的计算和未发表结果。校验值用于确认文件内容，数学结论还需要单独核验。
+
+## 取回一份计算结果
+
+把 [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) 和 [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) 放在同一目录。恢复程序使用 Python 3.14 或更高版本的标准库，目标磁盘须支持硬链接，例如 NTFS。
 
 ```sh
-python -B restore.py --group phase --match "cut4*.bin" --list
-python -B restore.py --match cut4s.bin --to restored
+python -B restore.py --group spectral --list
+python -B restore.py --match checks_ring_2027-01-01.log --to restored
 ```
 
-[校验清单](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt) · [格式与恢复说明](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt)
+第一条命令只列出 26 份日志。第二条只下载目标日志所在的分卷，分别核验分卷和日志的 SHA-256。需要整组文件时，可改用 `--group peak --to restored`。遇到内容不同的同名文件，程序会停止并保留原件。
 
----
+[恢复说明](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt) · [校验清单](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt)
+
+## 复算同步零迫
+
+仓库自带[入门模拟器](basics/zero_forcing.py)、[验证程序](code/)和[参考输出](results/)。在仓库根目录使用 Python 3.10 或更高版本运行[复算入口](reproduce.py)，无需下载分卷。
+
+```sh
+python -B reproduce.py --quick
+```
+
+<details>
+<summary><strong>展开四顶点例子、数学结论和完整复算指南</strong></summary>
 
 ## 同步零迫的最小圈秩与最快完成时间
 
@@ -172,3 +187,5 @@ print(fastest_profile(3, 67, 5, 2))  # ((46, 138), (16, 48), (4, 16), (1, 4))
 [参考结果目录](results/)保留四份分项结果和一份汇总报告。汇总报告中 `suites` 的五个条目对应上表中从“枚举连通图”到“浅子树核验”的五组程序。基础测试和失效集合由入口脚本单独检查。
 
 [返回英文主页](README.md)
+
+</details>

@@ -1,29 +1,44 @@
 # COCS Research Archive
 
-[中文索引](README.zh-CN.md) · [Computational archive](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [Zero forcing checks](reproduce.py)
+[中文首页](README.zh-CN.md) · [Research data](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [Zero forcing code](code/) · [Reference results](results/)
 
-The repository contains code for synchronous zero forcing and a separate collection of computational outputs from several research projects. The [release](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) holds **6,948 files** in 79 compressed volumes. It includes exploratory and unfinished runs. The checksums verify file contents. Mathematical claims require separate review.
+How far can the peak of an independence polynomial move when one tree edge contracts? How many extra edges does a graph need to reproduce a prescribed coloring history? This archive brings together computational work on these questions, spectral independence, and combinatorial optimization.
 
-| Research area | Archive groups | Files |
-| --- | --- | ---: |
-| Tree edge contraction, degree bounds and independent set counts | `phase`, `tree`, `shift` | 6,309 |
-| Forest peak positions and exploratory computations | `peak`, `explore` | 459 |
-| Scheduling and vehicle routing experiments | `early` | 125 |
-| Synchronous zero forcing | `zero` | 29 |
-| Spectral independence and related checks | `spectral` | 26 |
+**[2027-01-02 data release](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102)** &nbsp; 6,948 files · 79 volumes · 4.08 GiB compressed
 
-### Restore selected files
+| Research question | What the archive contains | Group | Files |
+| --- | --- | --- | ---: |
+| How does contracting one tree edge change independent set counts? | Enumeration tables, degree bounds and independent checks | `phase` · `tree` · `shift` | 6,309 |
+| Where can the first peak occur in a forest? | Search states, candidate constructions and numerical bounds | `peak` · `explore` | 459 |
+| How do scheduling and routing methods compare? | Solver runs, validation calls and iteration histories | `early` | 125 |
+| Which graphs realize a synchronous coloring history? | Source profiles, extremal examples and small graph tests | `zero` | 29 |
+| What can observations of a stochastic process reveal? | Checks for spectral independence, dynamics and voter models | `spectral` | 26 |
 
-Save [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) and [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) in the same folder. Python 3.14 or later includes the required Zstandard support. The first command lists records. The second restores a single table into a new directory. The script fetches the necessary volumes, checks their SHA-256 digests and verifies the restored files. It refuses to overwrite different contents.
+The release includes exploratory runs, unfinished checkpoints and unpublished results. The checksums verify the files. Mathematical claims require separate review.
+
+## Retrieve one result
+
+Save [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) and [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) in the same folder. Use Python 3.14 or later on a filesystem that supports hard links. No third-party packages are required.
 
 ```sh
-python -B restore.py --group phase --match "cut4*.bin" --list
-python -B restore.py --match cut4s.bin --to restored
+python -B restore.py --group spectral --list
+python -B restore.py --match checks_ring_2027-01-01.log --to restored
 ```
 
-[File checksums](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt) · [Format and recovery notes](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt)
+The first command lists 26 logs without fetching data volumes. The second fetches only the required volume, verifies its SHA-256 digest and checks the extracted log. Use `--group peak --to restored` to retrieve a group. The program stops if a destination file has different contents.
 
----
+[Recovery notes](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt) · [Checksums](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt)
+
+## Run the synchronous zero forcing checks
+
+The [simulator](basics/zero_forcing.py), [verification programs](code/) and [reference outputs](results/) are in this repository. Run the [entry point](reproduce.py) from the repository root with Python 3.10 or later. The quick check works offline without the data release.
+
+```sh
+python -B reproduce.py --quick
+```
+
+<details>
+<summary><strong>Examples, mathematical statements and full verification guide</strong></summary>
 
 ## Synchronous zero forcing
 
@@ -113,3 +128,5 @@ When both source counts each occur on at least a fraction $\eta$ of the targets,
 本节介绍同步零迫研究的复算代码与参考输出。每一轮同时更新颜色，并记录每个新蓝点有几个合法施力源。上面的四顶点例子说明，即使每个点变蓝的时刻完全相同，施力源数量的变化也可能迫使图中出现一个环。
 
 只想看例子可运行 `python -B reproduce.py --quick`。完整核验使用 `python -B reproduce.py`，会比较五组存档结果，另行检查哪些施力失效集合能保留每一轮的着色结果。所有程序只依赖 Python 标准库。
+
+</details>
