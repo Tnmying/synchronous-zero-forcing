@@ -1,10 +1,37 @@
-# Synchronous zero forcing
+# COCS Research Archive
+
+[中文索引](README.zh-CN.md) · [Computational archive](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [Zero forcing checks](reproduce.py)
+
+The repository contains code for synchronous zero forcing and a separate collection of computational outputs from several research projects. The [release](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) holds **6,948 files** in 79 compressed volumes. It includes exploratory and unfinished runs. The checksums verify file contents. Mathematical claims require separate review.
+
+| Research area | Archive groups | Files |
+| --- | --- | ---: |
+| Tree edge contraction, degree bounds and independent set counts | `phase`, `tree`, `shift` | 6,309 |
+| Forest peak positions and exploratory computations | `peak`, `explore` | 459 |
+| Scheduling and vehicle routing experiments | `early` | 125 |
+| Synchronous zero forcing | `zero` | 29 |
+| Spectral independence and related checks | `spectral` | 26 |
+
+### Restore selected files
+
+Save [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) and [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) in the same folder. Python 3.14 or later includes the required Zstandard support. The first command lists records. The second restores a single table into a new directory. The script fetches the necessary volumes, checks their SHA-256 digests and verifies the restored files. It refuses to overwrite different contents.
+
+```sh
+python -B restore.py --group phase --match "cut4*.bin" --list
+python -B restore.py --match cut4s.bin --to restored
+```
+
+[File checksums](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt) · [Format and recovery notes](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt)
+
+---
+
+## Synchronous zero forcing
 
 [**中文说明与复算指南**](README.zh-CN.md) · English
 
 How many edges beyond a spanning tree are necessary to reproduce a prescribed coloring history? When several sources can force one target in the same round, recording every source changes the answer.
 
-This computational archive accompanies the research manuscript *Minimum Cycle Rank for Prescribed Source Counts in Synchronous Zero Forcing and a Sharp Logarithmic Bound at the Fastest Deadline*. It contains the construction algorithms, verification programs and reference outputs. The finite checks test the formulas on explicit inputs. The proofs are outside this archive.
+The code in this repository accompanies the research manuscript *Minimum Cycle Rank for Prescribed Source Counts in Synchronous Zero Forcing and a Sharp Logarithmic Bound at the Fastest Deadline*. It contains the construction algorithms, verification programs and reference outputs. The finite checks test the formulas on explicit inputs. The proofs are outside this archive.
 
 [Worked example](#a-four-vertex-example) · [Minimum cycle rank](#minimum-cycle-rank) · [Fastest deadline](#fastest-deadline) · [中文简介](#中文简介)
 
@@ -83,6 +110,6 @@ When both source counts each occur on at least a fraction $\eta$ of the targets,
 
 [阅读完整中文说明](README.zh-CN.md)，包括四顶点图解、最小圈秩的计算、如何构图，以及怎样解读复算结果。
 
-这个仓库保存同步零迫研究的复算代码与参考输出。每一轮同时更新颜色，并记录每个新蓝点有几个合法施力源。上面的四顶点例子说明，即使每个点变蓝的时刻完全相同，施力源数量的变化也可能迫使图中出现一个环。
+本节介绍同步零迫研究的复算代码与参考输出。每一轮同时更新颜色，并记录每个新蓝点有几个合法施力源。上面的四顶点例子说明，即使每个点变蓝的时刻完全相同，施力源数量的变化也可能迫使图中出现一个环。
 
 只想看例子可运行 `python -B reproduce.py --quick`。完整核验使用 `python -B reproduce.py`，会比较五组存档结果，另行检查哪些施力失效集合能保留每一轮的着色结果。所有程序只依赖 Python 标准库。

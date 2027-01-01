@@ -1,4 +1,31 @@
-# 同步零迫的最小圈秩与最快完成时间
+# COCS 科研档案
+
+[English](README.md) · [计算结果归档](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102) · [同步零迫复算](reproduce.py)
+
+同步零迫的复算程序和参考输出保留在仓库内。其余计算数据集中放在 [Release](https://github.com/Tnmying/COCS-Research-Archive/releases/tag/cocs-compute-20270102)，共 **6,948 个文件、79 个分卷**。其中有探索记录、未发表结果和中途停止的计算。校验值用来确认文件内容，数学结论还需查看对应的证明和复核记录。
+
+| 研究内容 | 恢复时使用的组名 | 文件数 |
+| --- | --- | ---: |
+| 树边收缩、度数限制与独立集计数 | `phase`、`tree`、`shift` | 6,309 |
+| 森林峰位与早期探索 | `peak`、`explore` | 459 |
+| 调度与车辆路径实验 | `early` | 125 |
+| 同步零迫 | `zero` | 29 |
+| 谱独立性及相关计算检验 | `spectral` | 26 |
+
+### 按需取回计算结果
+
+把 [restore.py](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/restore.py) 和 [manifest.json.gz](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/manifest.json.gz) 放在同一目录，用 Python 3.14 或更高版本运行。第一条命令只列出文件，第二条只下载恢复指定表所需的分卷。程序自动校验分卷和原文件，遇到内容不同的同名文件会停止。
+
+```sh
+python -B restore.py --group phase --match "cut4*.bin" --list
+python -B restore.py --match cut4s.bin --to restored
+```
+
+[校验清单](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/SHA256SUMS.txt) · [格式与恢复说明](https://github.com/Tnmying/COCS-Research-Archive/releases/download/cocs-compute-20270102/README.txt)
+
+---
+
+## 同步零迫的最小圈秩与最快完成时间
 
 [English](README.md) · [入门模拟器](basics/zero_forcing.py) · [完整复算入口](reproduce.py) · [参考结果](results/profile_paper_audit_2026-11-22.json)
 
@@ -31,8 +58,8 @@ x ── u ── y ── v
 需要 Python 3.10 或更高版本。全部程序使用标准库，无需安装其他依赖。下载并解压仓库后，在能看到 `reproduce.py` 的目录打开终端。如果已经安装 Git，也可先运行
 
 ```sh
-git clone https://github.com/Tnmying/synchronous-zero-forcing.git
-cd synchronous-zero-forcing
+git clone https://github.com/Tnmying/COCS-Research-Archive.git
+cd COCS-Research-Archive
 ```
 
 **快速检查**适合先看看程序能回答哪些问题。
